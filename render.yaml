@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: mintaqanews-bot
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node bot.mjs
+    healthCheckPath: /
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        value: "5503159319"
+      - key: CLAUDE_CODE_OAUTH_TOKEN
+        sync: false
+      - key: CLAUDE_MODEL
+        value: sonnet
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: WP_URL
+        value: https://mintaqanews.uz
+      - key: WP_USER
+        sync: false
+      - key: WP_APP_PASSWORD
+        sync: false
+      - key: CYCLE_TIMES
+        value: "08:58,13:58,18:58"
+      - key: NODE_VERSION
+        value: "22"
